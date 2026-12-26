@@ -7,7 +7,7 @@ model = joblib.load("churn_model.joblib")
 
 THRESHOLD = 0.5
 
-st.title("Telco Customer Churn Predictor")
+st.title("📉 Telco Customer Churn Predictor")
 st.write("Provide customer details to evaluate their risk of churn")
 
 yn = ["Yes", "No"]
@@ -21,7 +21,7 @@ with c1:
     tenure = st.slider("Tenure (months)", 0, 72, 12)
     phone = st.selectbox("Phone service", yn)
 
-    # बदलाव 1: phone नहीं है तो Multiple lines में सिर्फ़ "No phone service"
+    
     lines_opts = ["No", "Yes"] if phone == "Yes" else ["No phone service"]
     lines = st.selectbox("Multiple lines", lines_opts)
 
@@ -29,7 +29,7 @@ with c1:
     contract = st.selectbox("Contract", ["Month-to-month", "One year", "Two year"])
     paperless = st.selectbox("Paperless billing", yn)
 
-# बदलाव 2: internet नहीं है तो सारी add-on services में सिर्फ़ "No internet service"
+
 svc = ["Yes", "No"] if internet != "No" else ["No internet service"]
 
 with c2:
@@ -43,7 +43,7 @@ with c2:
                            "Bank transfer (automatic)", "Credit card (automatic)"])
     monthly = st.number_input("Monthly charges", min_value=18.0, max_value=118.75,
                               value=70.0, step=1.0)
-    # बदलाव 3: caption में वही range जो असल में लगी है
+    
     st.caption("The model has seen monthly charges between 18 and 118.75.")
 
 total = tenure * monthly   # estimate: tenure x monthly charges
@@ -70,11 +70,15 @@ if st.button("Predict churn risk"):
     }])
 
     prob = model.predict_proba(row)[0, 1]
-    level = "High" if prob > 0.7 else "Medium" if prob > 0.4 else "Low"
+    level = "🚨High" if prob > 0.7 else "⚠️ Medium" if prob > 0.4 else "Low"
 
     st.metric("Churn probability", f"{prob:.1%}")
     st.write(f"Risk level: **{level}**")
     if prob >= THRESHOLD:
-        st.error("This customer is at risk of churn. Consider offering a retention incentive to encourage them to stay.")
+        st.error("🚨This customer is at risk of churn. Consider offering a retention incentive to encourage them to stay.")
     else:
-        st.success("This customer has a low risk of churn.")
+        st.success("🟢This customer has a low risk of churn.")
+
+
+
+    
