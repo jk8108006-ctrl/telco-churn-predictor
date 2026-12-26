@@ -70,11 +70,11 @@ if st.button("Predict churn risk"):
     }])
 
     prob = model.predict_proba(row)[0, 1]
-    level = "High" if prob > 0.7 else "Medium" if prob > 0.4 else "Low"
+    level = "🚨High" if prob > 0.7 else "⚠️ Medium" if prob > 0.4 else "Low"
 
     st.metric("Churn probability", f"{prob:.1%}")
     st.write(f"Risk level: **{level}**")
     if prob >= THRESHOLD:
-        st.error("This customer is at risk of churn. Consider offering a retention incentive to encourage them to stay.")
+        st.error("🚨This customer is at risk of churn. Consider offering a retention incentive to encourage them to stay.")
     else:
-        st.success("This customer has a low risk of churn.")
+        st.success("🟢This customer has a low risk of churn.")
