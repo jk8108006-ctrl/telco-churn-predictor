@@ -7,7 +7,7 @@ model = joblib.load("churn_model.joblib")
 
 THRESHOLD = 0.5
 
-st.title("Telco Customer Churn Predictor")
+st.title("📉 Telco Customer Churn Predictor")
 st.write("Provide customer details to evaluate their risk of churn")
 
 yn = ["Yes", "No"]
