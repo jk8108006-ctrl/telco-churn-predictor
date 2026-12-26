@@ -21,7 +21,7 @@ with c1:
     tenure = st.slider("Tenure (months)", 0, 72, 12)
     phone = st.selectbox("Phone service", yn)
 
-    # बदलाव 1: phone नहीं है तो Multiple lines में सिर्फ़ "No phone service"
+    
     lines_opts = ["No", "Yes"] if phone == "Yes" else ["No phone service"]
     lines = st.selectbox("Multiple lines", lines_opts)
 
@@ -29,7 +29,7 @@ with c1:
     contract = st.selectbox("Contract", ["Month-to-month", "One year", "Two year"])
     paperless = st.selectbox("Paperless billing", yn)
 
-# बदलाव 2: internet नहीं है तो सारी add-on services में सिर्फ़ "No internet service"
+
 svc = ["Yes", "No"] if internet != "No" else ["No internet service"]
 
 with c2:
@@ -43,7 +43,7 @@ with c2:
                            "Bank transfer (automatic)", "Credit card (automatic)"])
     monthly = st.number_input("Monthly charges", min_value=18.0, max_value=118.75,
                               value=70.0, step=1.0)
-    # बदलाव 3: caption में वही range जो असल में लगी है
+    
     st.caption("The model has seen monthly charges between 18 and 118.75.")
 
 total = tenure * monthly   # estimate: tenure x monthly charges
