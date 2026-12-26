@@ -78,3 +78,47 @@ if st.button("Predict churn risk"):
         st.error("🚨This customer is at risk of churn. Consider offering a retention incentive to encourage them to stay.")
     else:
         st.success("🟢This customer has a low risk of churn.")
+
+
+# TAB:2
+
+with tab2:
+    @st.cache_data
+    def load_data():
+        return pd.read_csv("churn_insights.csv")
+
+    data = load_data()
+    data["churned"] = (data["Churn"] == "Yes").astype(int)
+    overall = data["churned"].mean() * 100
+    st.metric("Overall churn rate", f"{overall:.1f}%")
+
+    left, right = st.columns(2)
+
+    with left:
+        st.subheader("Churn rate by contract")
+        by_contract = data.groupby("Contract")["churned"].mean().mul(100).round(1)
+        st.bar_chart(by_contract)
+        top_c = by_contract.idxmax()
+        st.caption(f"{top_c} customers churn the most, at {by_contract.max():.0f}%.")
+
+    with right:
+        st.subheader("Churn rate by tenure")
+        by_tenure = data.groupby("tenure_group")["churned"].mean().mul(100).round(1)
+        st.bar_chart(by_tenure)
+        top_t = by_tenure.idxmax()
+        st.caption(f"The {top_t} group has the highest churn, at {by_tenure.max():.0f}%.")
+
+    st.subheader("What the model looks at most")
+    names = model.named_steps["prep"].get_feature_names_out()
+    importance = model.named_steps["model"].feature_importances_
+    imp = pd.DataFrame({"feature": names, "importance": importance})
+    imp["feature"] = imp["feature"].str.replace("cat__", "", regex=False).str.replace("num__", "", regex=False)
+    imp = imp.nlargest(10, "importance")
+
+    chart = alt.Chart(imp).mark_bar().encode(
+        x=alt.X("importance:Q", title="Importance"),
+        y=alt.Y("feature:N", sort="-x", title=None),
+    )
+    st.altair_chart(chart, use_container_width=True)
+    st.caption("Feature importance shows which inputs the model relies on most, not what causes churn.")
+    
